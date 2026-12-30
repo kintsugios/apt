@@ -30,7 +30,10 @@ The packages are for KintsugiOS 27 (Linux Mint 27, Ubuntu 26.04). Fingerprint of
 [`publish.sh`](publish.sh) adds the packages of a directory, keeps the two newest versions of each,
 signs the lists and replaces the branch `gh-pages`, which GitHub Pages serves. The builds of the
 package repositories call it. A package whose version is there already is skipped, so a change needs a
-new version.
+new version. `WITHDRAWN` in [`update-repository.sh`](update-repository.sh) takes a version back.
+
+The repositories here are copies. [`mirror.sh`](mirror.sh) makes them from the ones we work in and replaces
+what is private there, so their commits have names of their own.
 
 ## License
 

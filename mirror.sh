@@ -1,0 +1,28 @@
+#!/bin/bash
+# Copies one branch to https://github.com/kintsugios with a rewritten history:
+# what is private in our own repositories is replaced, see rewrite-history.py.
+#
+# Usage: mirror.sh <checkout with the whole history> <branch> <repository>
+#   MIRROR_KEY    SSH key that may write to the repository
+#   MIRROR_RULES  what is replaced by what
+#   MIRROR_REMOTE  optional: another repository, for tests
+set -euo pipefail
+
+SOURCE=$1
+BRANCH=$2
+REMOTE=${MIRROR_REMOTE:-git@github.com:kintsugios/$3.git}
+HERE=$(cd "$(dirname "$0")" && pwd)
+: "${MIRROR_RULES:?}"
+
+umask 077
+dir=$(mktemp -d)
+trap 'rm -rf "${dir}"' EXIT
+printf '%s\n' "${MIRROR_KEY:-}" >"${dir}/key"
+echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >"${dir}/hosts"
+export GIT_SSH_COMMAND="ssh -i ${dir}/key -o IdentitiesOnly=yes -o UserKnownHostsFile=${dir}/hosts"
+
+git init -q --bare "${dir}/copy"
+git -C "${SOURCE}" fast-export --reencode=no "refs/heads/${BRANCH}" \
+  | python3 "${HERE}/rewrite-history.py" \
+  | git -C "${dir}/copy" fast-import --quiet
+git -C "${dir}/copy" push "${REMOTE}" "refs/heads/${BRANCH}:refs/heads/${BRANCH}"

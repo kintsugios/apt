@@ -9,6 +9,8 @@ KEEP=2          # versions of each package
 KEEP_INDEXES=6  # old package lists, for clients with an older InRelease from the cache
 # Only for the ISO, never for an installed system
 EXCLUDE=(cutefish-installer)
+# Published once and taken back: "<package>_<version>"
+WITHDRAWN=(kintsugios-accounts_0.6.0)
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q >/dev/null
@@ -37,9 +39,19 @@ update() {  # in the working tree
     name=$(dpkg-deb -f "${file}" Package)
     version=$(dpkg-deb -f "${file}" Version)
     [[ " ${EXCLUDE[*]} " != *" ${name} "* ]] || { echo "left out: ${name}"; continue; }
+    [[ " ${WITHDRAWN[*]} " != *" ${name}_${version} "* ]] || { echo "withdrawn: ${name} ${version}"; continue; }
     if [ -e "${pool}/$(basename "${file}")" ]; then echo "already there: ${name} ${version}"; continue; fi
     install -m 644 "${file}" "${pool}/"
     echo "new: ${name} ${version}"
+  done
+
+  for name in "${WITHDRAWN[@]}"; do
+    for file in "${pool}/${name}"_*.deb; do
+      [ -e "${file}" ] || continue
+      rm "${file}"
+      rm -f "${lists}/by-hash/recent"  # the old lists still name it
+      echo "withdrawn: ${name}"
+    done
   done
 
   # Of each package the newest versions only
