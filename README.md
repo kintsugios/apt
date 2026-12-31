@@ -23,7 +23,7 @@ sudo apt update
 ```
 
 The packages are for KintsugiOS 27 (Linux Mint 27, Ubuntu 26.04). Fingerprint of the key:
-`4456FDE2BC236857A12FF9403453F83349DC3D79`
+`64B3431613F82691733205684ECA06B8BB82C984`
 
 ## How it works
 

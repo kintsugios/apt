@@ -19,9 +19,9 @@ apt-get install -y -q --no-install-recommends apt-utils dpkg-dev git gnupg opens
 umask 077
 export GNUPGHOME=/root/gnupg
 mkdir -p "${GNUPGHOME}"
-gpg --batch --quiet --import <<<"${APT_SIGNING_KEY}"
+base64 -d <<<"${APT_SIGNING_KEY}" | gpg --batch --quiet --import
 FINGERPRINT=$(gpg --batch --with-colons --list-secret-keys | awk -F: '$1 == "fpr" {print $10; exit}')
-printf '%s\n' "${APT_DEPLOY_KEY}" >/root/deploy_key
+base64 -d <<<"${APT_DEPLOY_KEY}" >/root/deploy_key
 echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >/root/known_hosts
 export GIT_SSH_COMMAND="ssh -i /root/deploy_key -o IdentitiesOnly=yes -o UserKnownHostsFile=/root/known_hosts"
 unset APT_SIGNING_KEY APT_DEPLOY_KEY

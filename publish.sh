@@ -4,8 +4,9 @@
 # that each run replaces: old packages don't pile up in the history.
 #
 # Usage: publish.sh <testing|stable> <directory with .deb files>
-#   APT_SIGNING_KEY   secret GPG key, armored
-#   APT_DEPLOY_KEY    SSH key that may write to the repository
+#   APT_SIGNING_KEY   secret GPG key, armored, as base64 in one line (base64 -w0)
+#   APT_DEPLOY_KEY    SSH key that may write to the repository, the same way
+# In one line because Gitea masks a secret in the log only then.
 #   APT_REMOTE        optional: another repository, for tests
 # Works from a CI job that only reaches the Docker daemon of its host.
 set -euo pipefail
