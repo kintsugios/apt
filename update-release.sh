@@ -37,14 +37,15 @@ unset DEPLOY_KEY
 echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >/root/known_hosts
 export GIT_SSH_COMMAND="ssh -i /root/deploy_key -o IdentitiesOnly=yes -o UserKnownHostsFile=/root/known_hosts"
 umask 022
-mkdir -p /incoming/.github/workflows /incoming/parts
+# From the main branch, which has the workflow: the key may not add one
+git clone -q --depth 1 "https://github.com/${REPOSITORY}" /incoming
 cd /incoming
-cp /tool/release-incoming.yml .github/workflows/
+git switch -q -c incoming
+mkdir parts
 cp /tool/release.py .
 cp /source/Packages /source/Packages.gz /source/InRelease .
 # A file at GitHub may have 100 MB
 for file in /source/*.deb; do split -b 90M -d -a 2 "${file}" "parts/$(basename "${file}").part"; done
-git init -q -b incoming
 git config user.name KintsugiOS
 git config user.email build@localhost
 git add -A

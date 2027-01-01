@@ -9,7 +9,7 @@
 #   DRY_RUN          optional: a directory, which gets the files instead of GitHub
 #
 # The key cannot write a release. So the files go to the branch "incoming", the
-# packages in parts, and release-incoming.yml there, which runs at GitHub with
+# packages in parts, and the workflow release-incoming.yml of that repository with
 # the token of its run, makes the release of them and deletes the branch.
 # Works from a CI job that only reaches the Docker daemon of its host.
 set -euo pipefail
