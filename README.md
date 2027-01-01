@@ -33,6 +33,10 @@ GitHub, in the repositories they belong to. Signing happens on a server of ours,
 GitHub. A package whose version is there already is skipped, so a change needs a
 new version. `WITHDRAWN` in [`update-repository.sh`](update-repository.sh) takes a version back.
 
+Packages over the 100 MB that a file here may have are in a source of their own, in the release `apt` of their
+repository: [`release-source.sh`](release-source.sh) adds them there, signed with the same key. So far that is
+[craft-apps](https://github.com/kintsugios/craft-apps).
+
 This repository is a copy of the one that server uses. [`mirror.sh`](mirror.sh) makes it and replaces what is
 private there, so its commits have names of their own.
 
