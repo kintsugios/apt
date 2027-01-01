@@ -5,8 +5,12 @@
 #
 # Usage: release-source.sh <repository> <directory with .deb files>
 #   APT_SIGNING_KEY  secret GPG key, armored, as base64 in one line (base64 -w0)
-#   RELEASE_TOKEN    GitHub token that may write the contents of the repository
+#   DEPLOY_KEY       SSH key that may write to the repository, the same way
 #   DRY_RUN          optional: a directory, which gets the files instead of GitHub
+#
+# The key cannot write a release. So the files go to the branch "incoming", the
+# packages in parts, and release-incoming.yml there, which runs at GitHub with
+# the token of its run, makes the release of them and deletes the branch.
 # Works from a CI job that only reaches the Docker daemon of its host.
 set -euo pipefail
 
@@ -15,14 +19,14 @@ PACKAGES=$(realpath "$2")
 HERE=$(cd "$(dirname "$0")" && pwd)
 [[ "${REPOSITORY}" =~ ^kintsugios/[a-z-]+$ ]] || { echo >&2 "Unknown repository: ${REPOSITORY}"; exit 1; }
 : "${APT_SIGNING_KEY:?}"
-[ -n "${DRY_RUN:-}" ] || : "${RELEASE_TOKEN:?}"
-export APT_SIGNING_KEY RELEASE_TOKEN=${RELEASE_TOKEN:-}
+[ -n "${DRY_RUN:-}" ] || : "${DEPLOY_KEY:?}"
+export APT_SIGNING_KEY DEPLOY_KEY=${DEPLOY_KEY:-}
 (cd "${PACKAGES}" && sha256sum -c --quiet SHA256SUMS)
 
 NAME="kintsugios-release-${GITHUB_RUN_ID:-local}-$$"
 trap 'docker rm -f "${NAME}" >/dev/null 2>&1 || true' EXIT
 # The names of the variables only: the keys are not in the process list
-docker create --name "${NAME}" -e APT_SIGNING_KEY -e RELEASE_TOKEN -e DRY_RUN="${DRY_RUN:+1}" \
+docker create --name "${NAME}" -e APT_SIGNING_KEY -e DEPLOY_KEY -e DRY_RUN="${DRY_RUN:+1}" \
   ubuntu:26.04 bash /tool/update-release.sh "${REPOSITORY}" >/dev/null
 docker cp -q "${HERE}/." "${NAME}:/tool"
 docker cp -q "${PACKAGES}/." "${NAME}:/packages"

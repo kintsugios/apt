@@ -1,4 +1,4 @@
-"""The release of update-release.sh: old <repository> | merge <old> <new> | upload <repository>"""
+"""The release of update-release.sh and release-incoming.yml: old <repository> | merge <old> <new> | upload <repository>"""
 import functools, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
 KEEP = 2  # versions of each package

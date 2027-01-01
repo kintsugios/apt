@@ -4,7 +4,7 @@ set -euo pipefail
 REPOSITORY=$1
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q >/dev/null
-apt-get install -y -q --no-install-recommends apt-utils dpkg-dev gnupg curl ca-certificates python3 >/dev/null
+apt-get install -y -q --no-install-recommends apt-utils dpkg-dev gnupg curl git openssh-client ca-certificates python3 >/dev/null
 
 umask 077
 export GNUPGHOME=/root/gnupg
@@ -29,4 +29,36 @@ grep -v '\.deb$' /tmp/Release >Release
 gpg --batch --yes --local-user "${FINGERPRINT}" --digest-algo SHA512 --clearsign -o InRelease Release
 rm Release
 ls -l
-[ -n "${DRY_RUN}" ] || python3 /tool/release.py upload "${REPOSITORY}"
+[ -z "${DRY_RUN}" ] || exit 0
+
+umask 077
+base64 -d <<<"${DEPLOY_KEY}" >/root/deploy_key
+unset DEPLOY_KEY
+echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >/root/known_hosts
+export GIT_SSH_COMMAND="ssh -i /root/deploy_key -o IdentitiesOnly=yes -o UserKnownHostsFile=/root/known_hosts"
+umask 022
+mkdir -p /incoming/.github/workflows /incoming/parts
+cd /incoming
+cp /tool/release-incoming.yml .github/workflows/
+cp /tool/release.py .
+cp /source/Packages /source/Packages.gz /source/InRelease .
+# A file at GitHub may have 100 MB
+for file in /source/*.deb; do split -b 90M -d -a 2 "${file}" "parts/$(basename "${file}").part"; done
+git init -q -b incoming
+git config user.name KintsugiOS
+git config user.email build@localhost
+git add -A
+git commit -q -m "New packages"
+git push -q -f "git@github.com:${REPOSITORY}.git" incoming
+
+# Done when apt gets the new list
+for _ in $(seq 60); do
+  sleep 20
+  if curl -fsSL "https://github.com/${REPOSITORY}/releases/download/apt/InRelease" 2>/dev/null | cmp -s - /source/InRelease \
+    && curl -fsSL "https://github.com/${REPOSITORY}/releases/download/apt/Packages" 2>/dev/null | cmp -s - /source/Packages; then
+    echo "published"
+    exit 0
+  fi
+done
+echo >&2 "The release does not have the new list, see the runs at GitHub"
+exit 1
