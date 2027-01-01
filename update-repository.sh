@@ -10,7 +10,7 @@ KEEP_INDEXES=6  # old package lists, for clients with an older InRelease from th
 # Only for the ISO, never for an installed system
 EXCLUDE=(cutefish-installer)
 # Published once and taken back: "<package>_<version>"
-WITHDRAWN=(kintsugios-accounts_0.6.0)
+WITHDRAWN=(kintsugios-accounts_0.6.0 t2-dsp_0.1.0-1kintsugios4)
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q >/dev/null
