@@ -1,12 +1,14 @@
 #!/bin/bash
 # Copies one branch to https://github.com/kintsugios with a rewritten history:
-# what is private in our own repositories is replaced, see rewrite-history.py.
+# what is private in our own repositories is replaced, see rewrite-history.py, and
+# .gitea is left out of every commit. Commits that only change .gitea are missing there.
 #
 # Usage: mirror.sh <checkout with the whole history> <branch> <repository>
 #   MIRROR_KEY    SSH key that may write to the repository, as base64 in one line
 #   MIRROR_RULES  what is replaced by what, the same way
 # In one line because Gitea masks a secret in the log only then.
 #   MIRROR_REMOTE  optional: another repository, for tests
+#   MIRROR_REPLACE  optional: true replaces a history that differs, for changed rules
 set -euo pipefail
 
 SOURCE=$1
@@ -25,7 +27,13 @@ echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH
 export GIT_SSH_COMMAND="ssh -i ${dir}/key -o IdentitiesOnly=yes -o UserKnownHostsFile=${dir}/hosts"
 
 git init -q --bare "${dir}/copy"
-git -C "${SOURCE}" fast-export --reencode=no "refs/heads/${BRANCH}" \
+git -C "${SOURCE}" fast-export --reencode=no "refs/heads/${BRANCH}" -- . ":(exclude).gitea" \
   | python3 "${HERE}/rewrite-history.py" \
   | git -C "${dir}/copy" fast-import --quiet
-git -C "${dir}/copy" push "${REMOTE}" "refs/heads/${BRANCH}:refs/heads/${BRANCH}"
+if [ -n "$(git -C "${dir}/copy" log --format=%h "refs/heads/${BRANCH}" -- .gitea)" ]; then
+  echo >&2 ".gitea would get out, nothing is pushed"
+  exit 1
+fi
+force=()
+if [ "${MIRROR_REPLACE:-}" = true ]; then force=(--force); fi
+git -C "${dir}/copy" push "${force[@]}" "${REMOTE}" "refs/heads/${BRANCH}:refs/heads/${BRANCH}"
