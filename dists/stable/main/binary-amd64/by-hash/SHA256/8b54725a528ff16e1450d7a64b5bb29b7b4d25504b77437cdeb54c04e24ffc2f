@@ -1,0 +1,703 @@
+Package: cutefish-calculator
+Architecture: amd64
+Version: 1.0~git20270102095040.dfa5fba-1+ci20270102095040
+Priority: optional
+Section: utils
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 247
+Depends: cutefish-toolkit (>= 1.0~git20270102095040.74a3509), libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 13)
+Filename: pool/stable/cutefish-calculator_1.0~git20270102095040.dfa5fba-1+ci20270102095040_amd64.deb
+Size: 63214
+MD5sum: e902c5a45e3951d22bbe3ec4b3161b7f
+SHA1: f554dbe642925621c9a32e7fc8e68bdea667dbd0
+SHA256: 19ae4cef5103ec2f7a693d8180f23dffcb766ac18bc6f4f10d3e1ca04f01c6ef
+SHA512: fd176a486463941f6bb26a4283570067090546d213e821eeb1d9ad0be010fd97bbda5b90ee9aaa1a8fbd9956917258d57a5326e458a7d05463198c824110c17b
+Homepage: https://github.com/cutefishos/calculator
+Description: CutefishOS Calculator
+ Perform arithmetic calculations and review past results.
+
+Package: cutefish-clock
+Architecture: amd64
+Version: 1.0~git20270102095040.b646d11-1+ci20270102095040
+Priority: optional
+Section: utils
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 1041
+Depends: cutefish-toolkit (>= 1.0~git20270102095040.74a3509), tzdata, libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libicu78 (>= 78.1-1~), libpipewire-0.3-0t64 (>= 0.3.1), libstdc++6 (>= 13)
+Filename: pool/stable/cutefish-clock_1.0~git20270102095040.b646d11-1+ci20270102095040_amd64.deb
+Size: 314030
+MD5sum: 72b20512dae20deea65923bbb979f8b2
+SHA1: 296edf14a922b31a3318c517731bc6cdcd2f96d3
+SHA256: ae3f27b668271c102d94bf7a7cdbb2d1ad9140f60083f2eea7c255429047f4a5
+SHA512: 1cae92f5ee60b0427f5f10b39a74d499e26fa4c29100c79135293531cb728e3cda051b9b74d7141d303b545bec1efc0ea6f468a9456fdd72867d60c4d6fbb948
+Homepage: https://github.com/cutefishos/clock
+Description: CutefishOS Clock
+ World clock, alarms, stopwatch and timers. Alarms and timers ring from
+ cutefish-clock-alarms, a small service started with the session, while the
+ window is closed.
+
+Package: cutefish-compositor
+Architecture: amd64
+Version: 1.0~git20270102133915.09c32e6-1+ci20270102133915
+Priority: optional
+Section: x11
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 9539
+Depends: cutefish-toolkit (>= 1.0~git20270102095040.74a3509), cutefish-framework (>= 1.0~git20270102133915.3292e18), plocate, libc6 (>= 2.43), libdrm2 (>= 2.4.119), libegl1, libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.2.1), libgbm1 (>= 21.3.0~rc1), libgcc-s1 (>= 4.3), libgles2, libharfbuzz0b (>= 1.2.6), libicu78 (>= 78.1-1~), libinput10 (>= 1.23.0), libpam0g (>= 0.99.7.1), libpipewire-0.3-0t64 (>= 0.3.6), libseat1 (>= 0.5.0), libstdc++6 (>= 14), libudev1 (>= 183), libwayland-client0 (>= 1.23), libwayland-server0 (>= 1.23.0), libxcb-composite0, libxcb-render0, libxcb-shape0, libxcb-sync1, libxcb-xfixes0, libxcb1 (>= 1.8), libxkbcommon0 (>= 1.0.0)
+Recommends: appmenu-gtk3-module, xwayland, pipewire-bin
+Filename: pool/stable/cutefish-compositor_1.0~git20270102133915.09c32e6-1+ci20270102133915_amd64.deb
+Size: 3153640
+MD5sum: 17e9df201ff3b103fbbb5c97aac990b8
+SHA1: 9429abb405fe60d0d87b0a391409cb5b86daf07f
+SHA256: c13c080637ae17035e0550b1ee86800c842b2cdd657cdd5243b4c97f696c9ecb
+SHA512: 9d9cd33b781815ccfcbe1e20610556a17fca2ae9b44870330c56a0b8d882c246c13983828ad00c12ca6157c9bb896a83740a52b0dd87399fae54d31a33d35883
+Homepage: https://github.com/cutefishos/cutefish-compositor
+Description: CutefishOS Wayland compositor and desktop shell
+ The Cutefish desktop's display server: DRM/KMS output, input, window
+ management, server-side decorations, animations and the lock screen, with
+ the menu bar, dock, launcher, notifications and screen capture built in.
+ X11 applications run through Xwayland when it is installed.
+
+Package: cutefish-core
+Architecture: amd64
+Version: 1.0~git20270102143840.67a56e2-1+ci20270102143840
+Priority: optional
+Section: devel
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 3157
+Depends: accountsservice, acl, packagekit, polkitd, gsettings-desktop-schemas, cutefish-toolkit (>= 1.0~git20270102095040.74a3509), cutefish-framework (>= 1.0~git20270102133915.3292e18), libavcodec62 (>= 7:8.0.1), libavformat62 (>= 7:8.0.1), libavutil60 (>= 7:8.0.1), libc6 (>= 2.38), libfontconfig1 (>= 2.12.6), libgbm1 (>= 21.3.0~rc1), libgcc-s1 (>= 4.3), libicu78 (>= 78.1-1~), libpipewire-0.3-0t64 (>= 0.3.6), libstdc++6 (>= 14), libswscale9 (>= 7:8.0.1), libsystemd0 (>= 239), libudev1 (>= 183), libva2 (>= 1.7.3), libwayland-client0 (>= 1.20.0)
+Recommends: va-driver-all | va-driver, systemd-coredump, cutefish-calculator, cutefish-clock, cutefish-terminal, cutefish-video-player
+Filename: pool/stable/cutefish-core_1.0~git20270102143840.67a56e2-1+ci20270102143840_amd64.deb
+Size: 870140
+MD5sum: 673833da9a090143f12e54bd5e5ab4f4
+SHA1: 2a742d563ce572c412f6623c41b8e502d186ebe0
+SHA256: 367fb12788da072e11296806225965bc276d2d1a23bf7cef7c13890570ead5a0
+SHA512: b37d9b50e56ef417085d0b044583588daffe02d6a765ba146c1ec8876e4277282436e391650cf8c40a8bac6d67aa200b65d9605423bd4ffe9fae5db0621975d9
+Homepage: https://github.com/cutefishos/cutefish-core
+Description: CutefishOS System Components
+ Provides the desktop session, system services and application launcher
+ support for Cutefish.
+
+Package: cutefish-disk-utility
+Architecture: amd64
+Version: 1.0~git20270102095040.8e0e780-1+ci20270102095040
+Priority: optional
+Section: utils
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 2611
+Depends: cutefish-toolkit (>= 1.0~git20270102095040.74a3509), btrfs-progs, dosfstools, e2fsprogs, exfatprogs, ntfs-3g, polkitd, udisks2, xfsprogs, libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 14)
+Filename: pool/stable/cutefish-disk-utility_1.0~git20270102095040.8e0e780-1+ci20270102095040_amd64.deb
+Size: 690102
+MD5sum: b0d00a4056db23bd8001cf80c2837586
+SHA1: f881b08195b9b72943573b89dfc6223c7dd8a62e
+SHA256: 068be6c6baca8f2712aaffe37ad2aa59e9ff8a705681a46042553fdd6d038bc5
+SHA512: 12090889ecfe97e1dd7febb75fe3553507a957f99309338d41082075d1197da77dfee85034e3c2b5b240fce2c82afe6dfbe98d6fde19bfd704a0ef5ac601c7ca
+Homepage: https://github.com/cutefishos/disk-utility
+Description: CutefishOS Disk Utility
+ Lists the disks, volumes and disk images, and mounts, erases, partitions,
+ checks and repairs them. The disks come from UDisks2; each filesystem it
+ formats needs the tools of its own package, all of which this one pulls in.
+
+Package: cutefish-dm
+Architecture: amd64
+Version: 1.0~git20270102095040.47f42d0-1+ci20270102095040
+Priority: optional
+Section: x11
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 504
+Depends: adduser, cutefish-compositor, cutefish-toolkit (>= 1.0~git20270102095040.74a3509), libc6 (>= 2.38), libgcc-s1 (>= 4.3), libpam0g (>= 0.99.7.1), libstdc++6 (>= 13)
+Filename: pool/stable/cutefish-dm_1.0~git20270102095040.47f42d0-1+ci20270102095040_amd64.deb
+Size: 148818
+MD5sum: 31bf435e60163d4c8a1f6726373e77c8
+SHA1: d5ab3be29a1078ee0e6a0b0871b80d6f37bbe809
+SHA256: 2f94c5a2ffb6b87364ba177696ee96f37a1eeb9652f1bec9d5ff1e0bb8077f7d
+SHA512: 00bfc3f292ca48ec16276f3b9338a26d8f4310249019c0ce68b09776c4854067c4799a488dad067a3c34eeb147622fd49470340061fd9bff9b4e6adf7cfd6bd7
+Homepage: https://github.com/cutefishos/cutefish-dm
+Description: CutefishOS display manager
+ Runs the Cutefish login screen and the Wayland session a user logs in to,
+ Cutefish or any other desktop in wayland-sessions, and hands the display
+ between them without a black frame or the console in between.
+
+Package: cutefish-filemanager
+Architecture: amd64
+Version: 1.0~git20270102133915.171a09d-1+ci20270102133915
+Priority: optional
+Section: devel
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 4400
+Depends: udisks2, eject, libfile-mimeinfo-perl, fuse3, cutefish-toolkit (>= 1.0~git20270102095040.74a3509), cutefish-framework (>= 1.0~git20270102133915.3292e18), libarchive13t64 (>= 3.4.0), libbz2-1.0, libc6 (>= 2.38), libcurl4t64 (>= 7.16.2), libfuse3-4 (>= 3.17.2), libgcc-s1 (>= 3.3.1), libicu78 (>= 78.1-1~), liblzfse1 (>= 1.0), liblzma5 (>= 5.1.1alpha+20120614), libmpv2 (>= 0.36), libmtp9t64 (>= 1.1.16), libsmbclient0 (>= 2:4.12.0+dfsg), libssh-4 (>= 0.11.1), libstdc++6 (>= 14), libudev1 (>= 183), libzip5 (>= 1.6.0), zlib1g (>= 1:1.1.4)
+Recommends: avahi-daemon, libnss-mdns
+Filename: pool/stable/cutefish-filemanager_1.0~git20270102133915.171a09d-1+ci20270102133915_amd64.deb
+Size: 1333416
+MD5sum: 38016787febacd265e1873f405aa08fe
+SHA1: 3338357f9ac48e607c9b16add0ff506cf95c5309
+SHA256: d0dd92789e9baf78e5ca6ce714f0504994184f71e64fb0e72544ae79dd5ba44d
+SHA512: a37fb07f1b7c016f60629c352dccfa7f21443de7915ce1c9dd4ea10ff9d82f1dc15643e0a4b0def26380405e95ca42d1113ac545ec82cdcf5b27ab46969c9713
+Homepage: https://github.com/cutefishos/filemanager
+Description: CutefishOS File Manager
+ Browse folders, manage files and removable drives, and display files
+ on the desktop.
+
+Package: cutefish-framework
+Architecture: amd64
+Version: 1.0~git20270102133915.3292e18-1+ci20270102133915
+Priority: optional
+Section: devel
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 7965
+Depends: cutefish-toolkit (>= 1.0~git20270102095040.74a3509), bluez, gnome-keyring, libpam-gnome-keyring, network-manager, pipewire, pipewire-pulse, upower, wireplumber, libabsl20260107 (>= 20260107.0-0~), libc6 (>= 2.43), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.9.1), libgcc-s1 (>= 3.4), libharfbuzz-subset0 (>= 6.0.0), libharfbuzz0b (>= 0.6.0), libhwy1t64 (>= 1.0.0), libicu78 (>= 78.1-1~), libjpeg8 (>= 8c), liblcms2-2 (>= 2.2+git20110628), libopenjp2-7 (>= 2.2.0), libpipewire-0.3-0t64 (>= 0.3.65), libpng16-16t64 (>= 1.6.46), libstdc++6 (>= 14), zlib1g (>= 1:1.1.4)
+Breaks: libcutefish
+Replaces: libcutefish
+Filename: pool/stable/cutefish-framework_1.0~git20270102133915.3292e18-1+ci20270102133915_amd64.deb
+Size: 2927772
+MD5sum: 4cea2eb571a5928df540164956790977
+SHA1: 148c875af678eb5f3efa1beddd23a297b4cfeb82
+SHA256: bbba0ee64629aa7fab32f57e5ccf9f56143a80f8276753523c3ebb3129dcbbc3
+SHA512: 216429a5beac9c84c0ece51692d8ab70914932423089304698a7e4aa53e894e6033bd09144260e01df94eaf38e2a61001d07417c311d04f61e732e0a5a919529
+Homepage: https://github.com/cutefishos/cutefish-framework
+Description: CutefishOS Framework
+ Shared libraries for desktop services, file operations and PDF rendering
+ in Cutefish applications.
+
+Package: cutefish-icon-theme
+Architecture: all
+Version: 1.0~git20270102090404.98fa3d1-1+ci20270102090404
+Priority: optional
+Section: x11
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 4711
+Filename: pool/stable/cutefish-icon-theme_1.0~git20270102090404.98fa3d1-1+ci20270102090404_all.deb
+Size: 344518
+MD5sum: 467aa877f6aa1d546e10f1cc453779d8
+SHA1: d367159f464089ab694c146e75a10ea2c366c23d
+SHA256: 5761bb3ebef2462aa270b21e8f50f9e707349e2f3abac7777f1bf6a5f40740f0
+SHA512: ef7278d96da70d65b624e12cea701e2d3bf98563e9dace879fc6aa380388eb024dcb4ebfd1255208ffb7f262a034dd66dd441d6f1ad1e59d7cb56c125bfbec55
+Homepage: https://github.com/cutefishos/icons
+Description: CutefishOS icon theme
+ CutefishOS icon theme based on Colloid-icon-theme.
+
+Package: cutefish-preview
+Architecture: amd64
+Version: 1.0~git20270102133915.060fbc4-1+ci20270102133915
+Priority: optional
+Section: graphics
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 1032
+Depends: cutefish-toolkit (>= 1.0~git20270102095040.74a3509), cutefish-framework (>= 1.0~git20270102133915.3292e18), libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libpng16-16t64 (>= 1.6.46), libqpdf30 (>> 12.3.2~), libstdc++6 (>= 14)
+Filename: pool/stable/cutefish-preview_1.0~git20270102133915.060fbc4-1+ci20270102133915_amd64.deb
+Size: 307858
+MD5sum: cbc983d0b6d9363927be75df0ccdb171
+SHA1: bcfcb64a8d9dc6f01f614b73d841e01a37a361dc
+SHA256: 2a91f18e3d9a89486ec4e938c39c43505d14c49fee0ba5725a804afc65b0d0c8
+SHA512: 02b1f33bccbff56b54c34ffc7495bd367f97eee16a056b552771380f444c6e5872a0b3da0e06cc6ecaf19ba3bb157435702830c2d41d7738922d55ae71400219
+Homepage: https://github.com/cutefishos/preview
+Description: CutefishOS Preview
+ View images and PDF documents, zoom in and browse document pages.
+
+Package: cutefish-settings
+Architecture: amd64
+Version: 1.0~git20270102133915.1ebd3e2-1+ci20270102133915
+Priority: optional
+Section: devel
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 4845
+Depends: power-profiles-daemon, cutefish-toolkit (>= 1.0~git20270102095040.74a3509), cutefish-framework (>= 1.0~git20270102133915.3292e18), cutefish-wallpapers, cups-pk-helper, sane-utils, libc6 (>= 2.38), libcrypt1 (>= 1:4.1.0), libcups2t64 (>= 1.7.0), libexpat1 (>= 2.0.1), libfontconfig1 (>= 2.12.6), libgcc-s1 (>= 3.3.1), libicu78 (>= 78.1-1~), libstdc++6 (>= 14), libxcursor1 (>> 1.1.2), libxkbcommon0 (>= 0.8.0)
+Recommends: avahi-daemon, cups, ipp-usb, sane-airscan, simple-scan, system-config-printer
+Filename: pool/stable/cutefish-settings_1.0~git20270102133915.1ebd3e2-1+ci20270102133915_amd64.deb
+Size: 1283368
+MD5sum: e582e2fbe811ba5c4e1495bc184e72f8
+SHA1: ccedd9dcfcf0571f5ccce28f1bd77120ba06db8e
+SHA256: 8d3504e78901ce5184a4dd0ae31ed3de52d7787c7c9f1a6e74a41862c07fdadd
+SHA512: a434acee20d967d336bfff659289995f8e9c7fb6098c97086f203d08a7f2e541a8a06de0865eafb16416160df67a6c86a398b3b11e1c2d24c5c113fb5ec5e7d9
+Homepage: https://github.com/cutefishos/settings
+Description: system settings for the Cutefish desktop
+ Configure displays, sound, network connections, appearance and other
+ desktop preferences.
+
+Package: cutefish-system-monitor
+Architecture: amd64
+Version: 1.0~git20270102095040.1fe6f93-1+ci20270102095040
+Priority: optional
+Section: utils
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 802
+Depends: cutefish-toolkit (>= 1.0~git20270102095040.74a3509), libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libicu78 (>= 78.1-1~), libstdc++6 (>= 14)
+Filename: pool/stable/cutefish-system-monitor_1.0~git20270102095040.1fe6f93-1+ci20270102095040_amd64.deb
+Size: 232466
+MD5sum: d62ef0e0810df2b90be9037fac214258
+SHA1: d5f6483a6a533c3f1a093d27a6b8db4b156ac954
+SHA256: feee0ef121861246684bfcf6e60fd89041011688d776077aa7cd45685934cbc5
+SHA512: 896ae11d7f3b77d779dcd6fb3d7b744d5423fe7a73fd15f3323f30a78251052e6594dbd3c3b17f56abed70f90e1cb399313f968605f203acd6ae074c626ccbc5
+Homepage: https://github.com/cutefishos/system-monitor
+Description: CutefishOS System Monitor
+ Monitor CPU and memory usage and inspect running processes.
+
+Package: cutefish-terminal
+Architecture: amd64
+Version: 1.0~git20270102095040.2238912-1+ci20270102095040
+Priority: optional
+Section: devel
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 3692
+Provides: x-terminal-emulator
+Depends: cutefish-toolkit (>= 1.0~git20270102095040.74a3509), fonts-dejavu-mono, libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libpcre2-8-0 (>= 10.22), libstdc++6 (>= 14), libxkbcommon0 (>= 0.8.0)
+Recommends: fonts-jetbrains-mono, zsh
+Filename: pool/stable/cutefish-terminal_1.0~git20270102095040.2238912-1+ci20270102095040_amd64.deb
+Size: 1262360
+MD5sum: 507da7593a31d609d36324fe7818bdad
+SHA1: 17ce62a18e3b98b11b1f2afbb355ebe7842a8dbf
+SHA256: ef89d0ad5dac2264e6b2337b4e851e711918408c10a1aaee7c8b3b21bda4fb71
+SHA512: 904533bcd18c90a7e5ab2fc0d36043eea3d619904b37f45462528fe8faf39db69edeb9c39f409be67fa2b9cafc57a169ef79b1623a2a54fbc48f61f3e472128e
+Homepage: https://github.com/cutefishos/terminal
+Description: CutefishOS Terminal
+ Run interactive shells and command-line programs in a terminal window.
+
+Package: cutefish-toolkit
+Architecture: amd64
+Version: 1.0~git20270102095040.74a3509-1+ci20270102095040
+Priority: optional
+Section: libs
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 10725
+Depends: libc6 (>= 2.43), libegl1, libexpat1 (>= 2.1~beta3), libfontconfig1 (>= 2.13.0), libfreetype6 (>= 2.11.1), libgcc-s1 (>= 4.3), libgles2, libharfbuzz0b (>= 2.1.1), libheif1 (>= 1.8.0), libicu78 (>= 78.1-1~), libjpeg8 (>= 8c), libpng16-16t64 (>= 1.6.46), libstdc++6 (>= 14), libsystemd0 (>= 243), libtiff6 (>= 4.0.3), libwayland-client0 (>= 1.23), libwayland-egl1 (>= 1.23), libwebp7 (>= 1.5.0), libwebpdemux2 (>= 1.5.0), libxkbcommon0 (>= 0.8.0), zlib1g (>= 1:1.1.4)
+Recommends: libjxl0.11
+Filename: pool/stable/cutefish-toolkit_1.0~git20270102095040.74a3509-1+ci20270102095040_amd64.deb
+Size: 3728210
+MD5sum: a45df40c23e44cf2282e545b4d242082
+SHA1: 3b7b064da6fece5e50fe42e014fcc8e4edab75bd
+SHA256: a67fef98f3e74d644e02b5386decd29259a206c84c6fbfe086e0794a1f5dea74
+SHA512: b675d53c2369bb5d7b1d11b12a58a2802a1057e2b8966958923d5eba816cfea8d4b436544cc16ad5b1570fb2039760b07ed6a48878fb7cb40fb4a758557c447f
+Homepage: https://github.com/cutefishos/cutefish-toolkit
+Description: Cutefish UI toolkit
+ The toolkit every Cutefish application is built with: a Wayland client for
+ cutefish-compositor that draws with Skia on GLES, with retained views, text
+ layout, controls and frame-paced animation.
+
+Package: cutefish-video-player
+Architecture: amd64
+Version: 1.0~git20270102095040.4ecb785-1+ci20270102095040
+Priority: optional
+Section: video
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 1280
+Depends: cutefish-toolkit (>= 1.0~git20270102095040.74a3509), libmpv2, libavcodec62 (>= 7:8.0.1), libavformat62 (>= 7:8.0.1), libavutil60 (>= 7:8.0.1), libc6 (>= 2.38), libgcc-s1 (>= 4.3), libicu78 (>= 78.1-1~), libpng16-16t64 (>= 1.6.46), libstdc++6 (>= 14), libswscale9 (>= 7:8.0.1)
+Filename: pool/stable/cutefish-video-player_1.0~git20270102095040.4ecb785-1+ci20270102095040_amd64.deb
+Size: 378646
+MD5sum: c8e5fe288000b8466988d4d2283cede3
+SHA1: a400622736e16ecb2d594187ddc8096e7103a943
+SHA256: 13b1bfd098300e7eb50e0c17868edf04f800816297005797daf440d1cbbdfb1f
+SHA512: 9c17da466d2992613a205383bff1755e019130e28d39ee6dd0c038f019c02109babdc63b919c392d96b9ec53da9f31d0a97058129740ee93d48f257038b019d0
+Homepage: https://github.com/cutefishos/video-player
+Description: CutefishOS Video Player
+ Play local video files and control playback, volume and subtitles.
+
+Package: cutefish-wallpapers
+Architecture: all
+Version: 1.0~git20270102090404.749cfcf-1+ci20270102090404
+Priority: optional
+Section: devel
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 8412
+Filename: pool/stable/cutefish-wallpapers_1.0~git20270102090404.749cfcf-1+ci20270102090404_all.deb
+Size: 8359222
+MD5sum: e21e158a65f36cabe187a6bc7ba87e79
+SHA1: c8d974ccc8d9f920e9b39cfcafbc1a984904edce
+SHA256: dfefeb4de83791ebac913c1ccf9f60816941448271b24420efef2bd464ff9891
+SHA512: e286693413f30f9d04b20857c82da3372ab40fe4a4b6ba8d2d666f1668bce52bad2094a4edb9ce935b2143bf7db3546721a9cfef246e60df0b6fed816ac89c26
+Homepage: https://github.com/cutefishos/wallpapers
+Description: CutefishOS Wallpapers
+ A collection of background images for the Cutefish desktop and lock screen.
+
+Package: kintsugios-accounts
+Architecture: all
+Version: 0.7.0
+Priority: optional
+Section: oldlibs
+Source: kintsugios-icloud
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 9
+Depends: kintsugios-icloud
+Filename: pool/stable/kintsugios-accounts_0.7.0_all.deb
+Size: 2874
+MD5sum: 34f14a38384a80a60e6f272acba72a78
+SHA1: 6ad142e5d0a1d08812f992c719f3cfcc7926ade6
+SHA256: bba754313378473ab6071733cf345110d791530f1150052b4f0b3d5c8d22f172
+SHA512: 5cd62cceee265eb95b7b94cfcf15cefb6afd0199eb71a9fb3b441f1f8d0109d3f372d369f5eb301d21e8e1a486b1e37e5285518103331d4cdba8673f84a4e5a1
+Description: iCloud for the System Settings of KintsugiOS, former name
+ The package is called kintsugios-icloud now. This one is empty, brings it along
+ with an update and can be removed.
+
+Package: kintsugios-base
+Architecture: all
+Version: 0.1.4
+Priority: optional
+Section: admin
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 46
+Depends: kintsugios-release, systemd
+Breaks: kintsugios-look (<< 0.2.16)
+Replaces: kintsugios-look (<< 0.2.16)
+Filename: pool/stable/kintsugios-base_0.1.4_all.deb
+Size: 7094
+MD5sum: 1ba2afbd0b4407dfc0ccb69ae21f5d26
+SHA1: b1e8627daf323582a8ad3d23965768e8ff5f5ef7
+SHA256: c9e47362c6380f586cea6abeac47ecb36684fd9b72f5979c213a2f0450bafbe1
+SHA512: 964f29fd7b4e5334606ea179db2cfe1b5b80a531135a3e180753e1976d9541df1692ec4d5c1d62acaa1531fcd4e11daa64889f6b13d41941f63e2368bb2af5bd
+Description: what makes a system KintsugiOS, apart from its look
+ The name of the system, /Users and /Users/Shared as on a Mac, the rule that
+ takes the desktop from KintsugiOS's package source, and defaults of new users
+ and programs that are not a matter of looks.
+
+Package: kintsugios-boot-screen
+Architecture: all
+Version: 0.2.16
+Priority: optional
+Section: x11
+Source: kintsugios-look
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 42
+Depends: fontconfig, fonts-inter, plymouth, plymouth-label
+Breaks: kintsugios-look (<< 0.2.0)
+Replaces: kintsugios-look (<< 0.2.0)
+Filename: pool/stable/kintsugios-boot-screen_0.2.16_all.deb
+Size: 16208
+MD5sum: c504236751bf8c4da51d0bfcfd4834ca
+SHA1: 61a261ee487baf764c59efdec0ccd6da43718f30
+SHA256: b6a6785cc15fb149d3e820ae518874dc72dff1b7a7df8627ab3d7e32179a3aed
+SHA512: 5601dd9c85b3e96f6b1009863445718e68fbfd008bca24ba68c833df092c83d063ae4e8b17325dff96b7714f00b5f30b6f2e75ef9122eccd57e131c24bd7faf0
+Description: boot screen of KintsugiOS
+ A Plymouth theme with the logo of KintsugiOS and a progress bar, and a prompt
+ of the users and their password for an encrypted disk. It becomes
+ the boot screen when the package is installed for the first time.
+
+Package: kintsugios-boot
+Architecture: all
+Version: 0.1.1
+Priority: optional
+Section: admin
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 51
+Depends: python3, pkexec, polkitd, systemd-boot-efi, systemd-boot-tools, efibootmgr
+Conflicts: grub2-common, systemd-boot
+Filename: pool/stable/kintsugios-boot_0.1.1_all.deb
+Size: 9340
+MD5sum: d60ffe1647d98c4a62955b0aa9bdcebb
+SHA1: 665cee07d03d408196d199324563b9911d2e4026
+SHA256: eb3a2a46f2dfbe78a7a197406f6189caff5a147f0d21dcb6d492e71c5f11d8bb
+SHA512: 47d24ada4a4e10875d2c884b0ac162e5140192fa3233a7580310dea8b1fd8cc6d483d9680d48ad10024370b483f7037d84b5628aad601c1e3c43617ece84a11a
+Description: starts KintsugiOS with systemd-boot
+ Copies the kernels of /boot to the EFI partition, where systemd-boot finds
+ them, and writes their entries. Runs by itself whenever a kernel or its initrd
+ changes and when Timeshift goes back to a snapshot.
+ .
+ Kernel parameters are still read from /etc/default/grub.d.
+
+Package: kintsugios-encryption
+Architecture: amd64
+Version: 0.2.0
+Priority: optional
+Section: admin
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 99
+Depends: libc6 (>= 2.34), cryptsetup-initramfs (>= 2:2.8), initramfs-tools, libpam-modules, libpam-runtime, pkexec, plymouth, python3, python3-pil
+Recommends: btrfs-progs, cutefish-dm, kintsugios-boot-screen (>= 0.2.7)
+Filename: pool/stable/kintsugios-encryption_0.2.0_amd64.deb
+Size: 21654
+MD5sum: a01da64de61d13975a77bad9feb55b42
+SHA1: 1e4c19861e5ac61651da5f01525cc39ffd7fe12d
+SHA256: c21410776a4cbef3030e608bf8bb2ff97f41a160617fab657068d0b4c98adfd0
+SHA512: e92f635e23a9aaf6d70a8fc70802e11e679b2195a15c280e52f320cdaab0a8b6804ad0b6bbc2ea41a3838bea3e3b48be1e1fe54f8eb55b2175da5cb22368b6f1
+Description: one password for the encrypted disk and the account
+ The computer asks who logs in before it starts the system, like a Mac with
+ FileVault: the password of the account unlocks the disk and logs in. Every user
+ has a key of their own on the disk, which follows the password. A recovery key
+ helps who forgot theirs. A system without encryption can get it later, while it
+ is in use.
+ .
+ As long as the system disk is not encrypted it does nothing.
+
+Package: kintsugios-icloud
+Architecture: all
+Version: 0.7.0
+Priority: optional
+Section: x11
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 125
+Provides: kintsugi-accounts
+Depends: evolution-data-server, gir1.2-edataserver-1.2, gir1.2-secret-1, python3, python3-gi
+Recommends: clockenstein-calendar | gnome-calendar, gnome-contacts, gnome-keyring
+Suggests: thunderbird, mailcraft, rclone (>= 1.76), fuse3
+Conflicts: kintsugi-accounts
+Breaks: kintsugios-accounts (<< 0.7.0)
+Replaces: kintsugi-accounts, kintsugios-accounts (<< 0.7.0)
+Enhances: cinnamon, cutefish-settings
+Filename: pool/stable/kintsugios-icloud_0.7.0_all.deb
+Size: 31106
+MD5sum: 97ee4f89de5bd3e3f5194d4c139a9f26
+SHA1: fe197adf5dbc07f73ffa97095c7964430ac71144
+SHA256: cb211781a9a9d734bd0e8418ab49f2dcfd9c2faf3a329f1261b2375d10cc3ab0
+SHA512: 4f5cddacbbae615b63de95ce2517c3669615109e19f4c878893081d3186eea2e028585bf40aa4311d42bc52fa7ff1e1cc631ead937ba9ba4d6bacb127a8d24f5
+Description: iCloud for the System Settings of KintsugiOS
+ The service behind the iCloud page of the System Settings, and that page for
+ Cinnamon; the settings of Cutefish have their own. After signing in with
+ an app-specific password, the calendars and contacts of the account are
+ available in Clockenstein, the calendar of Linux Mint 27, and in all programs
+ that use Evolution Data Server, such as GNOME Contacts.
+ The iCloud mailbox can be added to Thunderbird or MailCraft with one switch.
+ iCloud Drive and iCloud Photos appear as folders where rclone is installed.
+ .
+ Not affiliated with Apple Inc.
+
+Package: kintsugios-look
+Architecture: all
+Version: 0.2.16
+Priority: optional
+Section: x11
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 4927
+Depends: cutefish-icon-theme | mint-y-icons, fonts-inter, gtk-update-icon-cache, hicolor-icon-theme, kintsugios-base (>= 0.1.2), python3, systemd
+Recommends: kintsugios-boot-screen
+Conflicts: kintsugios-look-cinnamon
+Replaces: kintsugios-look-cinnamon
+Filename: pool/stable/kintsugios-look_0.2.16_all.deb
+Size: 765930
+MD5sum: 8c254ec46ee8528537e15dcd0723563a
+SHA1: 5c03ff99f1ebd76ba6ca96c7f88fd7dba00e28ee
+SHA256: e43fbdccd0a283820d14561ed592ee717ffd985a31b73ffc5de055aee4221ad5
+SHA512: 5401d9a8f91ba39bea61eb957d68db6c8a63fe895533dc275d45e7a18b8f697a8c607f0c1b305a6328d8f5e5d0f91266a1db558407708dc5f87780d30e8b0b47
+Description: look of KintsugiOS
+ The WhiteSur cursors, the wallpaper and KintsugiOS's icons, and for the
+ Cutefish desktop a look pack with clear glass, which new users get by default.
+ "kintsugios-look apply" gives it to users that already exist and keeps what
+ they have chosen themselves.
+ .
+ No Apple graphics are included.
+
+Package: kintsugios-mac-extras
+Architecture: all
+Version: 0.4.0
+Priority: optional
+Section: x11
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 47
+Depends: python3, python3-gi
+Recommends: cinnamon-kintsugi-addons, kintsugios-look
+Breaks: kintsugios-look (<< 0.2.9~)
+Filename: pool/stable/kintsugios-mac-extras_0.4.0_all.deb
+Size: 13434
+MD5sum: d4d3ab165147c4cfb07cd894b8fea832
+SHA1: 7d8763cc97dc491aaed3ee4084d2755a5e273a91
+SHA256: 9fc0203dc5b925bc9026825bdec0a9432b0d6e5496f4a41aad14d926bb69c9a9
+SHA512: 976fb941a1e09e25189a8021dffd7c90505e9e455b4c43af0b083b5c5e978b9fe399b95fce9b658ccf71d19984f8d1532cd353b1494541175b3722f5151f7693
+Description: look of macOS Tahoe for one user, on request
+ KintsugiOS ships Cutefish's icons and nothing that copies Apple's. This tool
+ downloads the MacTahoe icons and themes for a user who asks for them, checks
+ them, and can undo it. The package contains no graphics.
+ .
+ Not affiliated with Apple Inc.
+
+Package: kintsugios-mst-watch
+Architecture: amd64
+Version: 0.2.0
+Priority: optional
+Section: x11
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 49
+Depends: libc6 (>= 2.34), libudev1 (>= 183)
+Filename: pool/stable/kintsugios-mst-watch_0.2.0_amd64.deb
+Size: 15136
+MD5sum: 2834503ade859a8405e60a852e5cfb4b
+SHA1: 7b2fcaaef8297078f97af0beb537f8d5f9b98493
+SHA256: 2e6f2b0f486aa255ef2f1ba566f859c215812cbe40dc8f458ccbad8fb7c6b0d6
+SHA512: 801aff44eef4da21cc30cfe23ed9e589d645d247a3923991e2674c0e23d279898d491666135e6f8ef2a620f80b22ed7e3196995e31088fa88769be397940f8ff
+Description: notices monitors plugged into a DisplayPort MST dock
+ Some computers lose the short signal with which a dock with several monitor
+ ports (MST hub) reports that a monitor was plugged in or out. The kernel then
+ notices the change late or never. This small service asks the dock once a
+ second whether it has news and, if the kernel misses them, makes it look.
+ .
+ It only runs with Intel graphics and once a dock was attached.
+ .
+ It also wakes the Thunderbolt USB controller of Intel's Ice Lake when a dock is
+ plugged in, which otherwise can miss the dock's USB 3 side after suspend.
+
+Package: kintsugios-release
+Architecture: all
+Version: 27.1.1
+Priority: optional
+Section: admin
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 26
+Depends: python3, python3-apt, python3-gi, gir1.2-packagekitglib-1.0
+Breaks: cutefish-calculator (<< 1.0~git20270102095040.dfa5fba-1+ci20270102095040), cutefish-clock (<< 1.0~git20270102095040.b646d11-1+ci20270102095040), cutefish-compositor (<< 1.0~git20270102133915.09c32e6-1+ci20270102133915), cutefish-core (<< 1.0~git20270102143840.67a56e2-1+ci20270102143840), cutefish-disk-utility (<< 1.0~git20270102095040.8e0e780-1+ci20270102095040), cutefish-dm (<< 1.0~git20270102095040.47f42d0-1+ci20270102095040), cutefish-filemanager (<< 1.0~git20270102133915.171a09d-1+ci20270102133915), cutefish-framework (<< 1.0~git20270102133915.3292e18-1+ci20270102133915), cutefish-icon-theme (<< 1.0~git20270102090404.98fa3d1-1+ci20270102090404), cutefish-preview (<< 1.0~git20270102133915.060fbc4-1+ci20270102133915), cutefish-settings (<< 1.0~git20270102133915.1ebd3e2-1+ci20270102133915), cutefish-system-monitor (<< 1.0~git20270102095040.1fe6f93-1+ci20270102095040), cutefish-terminal (<< 1.0~git20270102095040.2238912-1+ci20270102095040), cutefish-toolkit (<< 1.0~git20270102095040.74a3509-1+ci20270102095040), cutefish-video-player (<< 1.0~git20270102095040.4ecb785-1+ci20270102095040), cutefish-wallpapers (<< 1.0~git20270102090404.749cfcf-1+ci20270102090404), kintsugios-accounts (<< 0.7.0), kintsugios-base (<< 0.1.4), kintsugios-boot (<< 0.1.1), kintsugios-boot-screen (<< 0.2.16), kintsugios-encryption (<< 0.2.0), kintsugios-icloud (<< 0.7.0), kintsugios-look (<< 0.2.16), kintsugios-mac-extras (<< 0.4.0), kintsugios-mst-watch (<< 0.2.0), kintsugios-sharing (<< 0.2.1), kintsugios-snapshots (<< 0.2.1), kintsugios-t2-dsp (<< 0.1.0-1kintsugios5), kintsugios-t2-touchbar (<< 0.1.1), kintsugios-time-travel (<< 0.5.0), kintsugios-touchbar (<< 0.4.2), xdg-desktop-portal-cutefish (<< 1.0~git20270102121922.36782f3-1+ci20270102121922)
+Filename: pool/stable/kintsugios-release_27.1.1_all.deb
+Size: 7396
+MD5sum: 54d704f151fd0c81cc7abe50bc43471b
+SHA1: a0b2d3c3390cad8a3de2b83160b0d6a20d155283
+SHA256: 4c0b44556116568a2ea7aa68ec20ce8f640c0dc89c07d181e2846009f4fd097d
+SHA512: 3434f7c0a019a95323aaf9cbfaf61f8b246aac8bf7fcd445e9a1ebd72880826b7b22bfaf368a1451136d50954cf875d0ac45c8bddb577fb0ed8f8da8e6a4de65
+Description: release of KintsugiOS
+ Says which release of KintsugiOS a system has, such as 27.1.0, and keeps its
+ packages at least at the versions of that release. System Settings shows a
+ release as one update, with its notes, instead of all its packages.
+Notes-De:
+ Fehlerbehebung
+ - Bildschirmaufnahme und Fernzugriff, etwa mit RustDesk, gehen auch nach einem Update wieder. Melden Sie sich nach dem Update einmal ab und wieder an.
+Notes-En:
+ Correction
+ - Screen recording and remote access, such as with RustDesk, work again after an update. Log out and in once after the update.
+
+Package: kintsugios-sharing
+Architecture: all
+Version: 0.2.1
+Priority: optional
+Section: admin
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 59
+Depends: python3, nftables, pkexec, libpam-runtime, libpam-modules, libcrypt1
+Recommends: avahi-daemon, cups-client
+Suggests: openssh-server, samba
+Filename: pool/stable/kintsugios-sharing_0.2.1_all.deb
+Size: 13100
+MD5sum: a0d355d4db35be726c0220178ad4e77e
+SHA1: 20893cbbd170c5f87894e45a0508169a83127b45
+SHA256: fde66578b4c50189485237ca8b7ab29c00c95599f752c8707171616b1d9647e8
+SHA512: 14ae86823a8c2656ad83e783ce3a27f7653069c96d657f6df5c3e681a805b344858bfcf6d74b4a20c6fb060b68a2b4eb91853e5b38cc0daa9d435c99e875c303
+Description: firewall and sharing services, as in System Settings on a Mac
+ A firewall for incoming connections, off until it is switched on, with the
+ options to block all of them and not to answer at all (stealth mode), and the
+ switches for Remote Login, file and printer sharing. A service that is switched on opens its own port.
+
+Package: kintsugios-snapshots
+Architecture: all
+Version: 0.2.1
+Priority: optional
+Section: admin
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 61
+Depends: btrfs-progs, pkexec, polkitd, python3, rsync, timeshift
+Recommends: kintsugios-boot (>= 0.1.1)
+Filename: pool/stable/kintsugios-snapshots_0.2.1_all.deb
+Size: 13076
+MD5sum: 26cdb68d71da1f390fe68396e895967f
+SHA1: d9179270a602a04bc7b8523d91e7018902c8fd58
+SHA256: f896318818ef2c0ab6906668b380867baf218969a5939cb8227410d064bb2784
+SHA512: d6d87e9cb918becf2664af8671997512685bcb472e042383dc42a9d9cab9e249a8ea344ab54ebbea9bd82846bf0b5e449da1a3e88bdee7e9dc189e76a5b4e7f8
+Description: snapshots before updates, and the way back
+ Makes a Btrfs snapshot with Timeshift before packages are updated or removed,
+ and keeps the last three. Goes back to any snapshot in one step; passwords,
+ keys of the disk and known networks stay those of today.
+ .
+ A system that was encrypted with /boot on a partition of its own gets a copy of
+ /boot into every snapshot, so the kernels always match their modules.
+ .
+ Without Btrfs or with Timeshift in its rsync mode it makes no snapshots.
+
+Package: kintsugios-t2-dsp
+Architecture: all
+Version: 0.1.0-1kintsugios5
+Priority: optional
+Section: sound
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 5391
+Provides: t2-dsp
+Depends: pipewire, pipewire-pulse, wireplumber (>= 0.5.8), libspa-0.2-modules, libspa-0.2-modules-extra, bankstown-lv2, lsp-plugins-lv2, udev, bash, coreutils, grep, python3
+Recommends: libpipewire-0.3-modules-extra
+Conflicts: t2-dsp
+Replaces: t2-dsp
+Filename: pool/stable/kintsugios-t2-dsp_0.1.0-1kintsugios5_all.deb
+Size: 168538
+MD5sum: 83ccea21561eb11471f5e3a194a05daf
+SHA1: 6ee6da237be2f719dd9f9e8c21561ac309ca86d5
+SHA256: bd64a858a3922d198ce18100b88c8ca3d9db8b3354520598d2c542aa09f94b42
+SHA512: 6f6a4222d9653175154caabf0cee324061a3577e978b00b0bfe2fb1eaff3fd0c5c927de601928c4040d7541ddc3d831e5453aad50a195b1e99d7e4c9e6fe9e7a
+Homepage: https://github.com/kaiT2en/KaiT2en-Fedora
+Description: Model-specific host-side audio DSP for Apple T2 Macs
+ Speaker and microphone graphs with automatic runtime profile selection.
+ Requires a compatible T2 audio driver and AppleT2x2/x4/x6 UCM profiles.
+ No BridgeXPC or T2 service dependency.
+ .
+ Modified for KintsugiOS, based on KAIT2EN
+ (https://github.com/kaiT2en/KaiT2en-Fedora): also matches the audio driver of
+ the t2linux kernel, t2bce_audio.
+
+Package: kintsugios-t2-touchbar
+Architecture: all
+Version: 0.1.1
+Priority: optional
+Section: utils
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 22
+Depends: tiny-dfr, usbutils
+Filename: pool/stable/kintsugios-t2-touchbar_0.1.1_all.deb
+Size: 3810
+MD5sum: b52b713c47c7bfc93028dfc049f046fe
+SHA1: 39ca9d8cbf51355eaf12905fdc7611924296af28
+SHA256: fd1cbea585e4cd71f7d69a6253ed2d8654be9a67420c11e12a092dbd96223972
+SHA512: 3b6e78bbd9166a3d6c02d91efbcf12ba505b3812b41c7b8cddf85b153a23dadb9dc157b0ad18e4b259801004412745f9a779e5aa9333cabcfc9d1f556392ab7f
+Description: makes the Touch Bar of T2 Macs start reliably
+ At boot the first request to the Touch Bar display can time out. After that it
+ answers only once its USB device was reset, and the Touch Bar stays dark. This
+ package resets it and connects display and driver again.
+
+Package: kintsugios-time-travel
+Architecture: all
+Version: 0.5.0
+Priority: optional
+Section: admin
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 107
+Depends: python3, python3-gi, restic (>= 0.17), btrfs-progs, cifs-utils, avahi-utils, pkexec, fuse3
+Filename: pool/stable/kintsugios-time-travel_0.5.0_all.deb
+Size: 25190
+MD5sum: 2a7d0b264e886a27126188b7e81ee57f
+SHA1: dc8e32350edc7260e0122c5c940cd9f9cc9a18ce
+SHA256: aa2e228324f8ee8c5d618a44e5e351dccbf1151aefb2a0afac81e1d6821edfd5
+SHA512: 460ef89aad1b3451f694a7d88d72f9b2b4ad97711d87b127f070c2665b13b87d946f4b6bc9c8ddca4cefe96061c64a1ed645b34885bca3f9281c9eab6ca63fdc
+Description: hourly snapshots and encrypted backups, like Time Machine
+ Takes a Btrfs snapshot of /home every hour and keeps it for a day. Backs the
+ snapshot up to a network share that offers itself for Time Machine, or to a
+ disk: encrypted, and only what has changed.
+
+Package: kintsugios-touchbar
+Architecture: amd64
+Version: 0.4.2
+Priority: optional
+Section: utils
+Maintainer: Christian Manivong <13945902+chrismanivong@users.noreply.github.com>
+Installed-Size: 413
+Depends: libc6 (>= 2.38), libcairo2 (>= 1.2.4), libdrm2 (>= 2.4.17), libgcc-s1 (>= 3.3.1), libglib2.0-0t64 (>= 2.12.0), libpango-1.0-0 (>= 1.14.0), libpangocairo-1.0-0 (>= 1.14.0), librsvg2-2 (>= 2.46.0), libstdc++6 (>= 13.1), libsystemd0, tiny-dfr, python3, python3-gi, gir1.2-gtk-4.0, wireplumber, pulseaudio-utils
+Recommends: fonts-inter, kintsugios-t2-touchbar
+Filename: pool/stable/kintsugios-touchbar_0.4.2_amd64.deb
+Size: 129484
+MD5sum: 07c333fbea7524a9765dca27e325b957
+SHA1: e470ac80eeac4885d8299b6c32bb0bbb91102297
+SHA256: 5ef7bbf2f772b7a1a4c2190f109fac6c74ce996d18f052bf7a358bd36f73d995
+SHA512: cc768caa5b9b3ae99a7a36146c0e06bd0694950c4458b56ddf314a9f7d5efb538d72089c2b23d0a44967a03b7e5d047b6a046f868f0da81b7e63d9ab1a2c881b
+Description: Touch Bar with the buttons of the active application
+ Shows the Control Strip with sliders for brightness and volume on the right
+ of the Touch Bar, and buttons of the active application on the left. The Fn
+ key shows the function keys.
+ .
+ Takes the place of tiny-dfr while it is installed.
+
+Package: xdg-desktop-portal-cutefish
+Architecture: amd64
+Version: 1.0~git20270102121922.36782f3-1+ci20270102121922
+Priority: optional
+Section: x11
+Maintainer: Reion Wong <reionwong@gmail.com>
+Installed-Size: 611
+Depends: xdg-desktop-portal, desktop-file-utils, cutefish-toolkit (>= 1.0~git20270102095040.74a3509), libc6 (>= 2.34), libgbm1 (>= 21.3.0~rc1), libgcc-s1 (>= 4.3), libpipewire-0.3-0t64 (>= 1.3.81), libstdc++6 (>= 14), libsystemd0 (>= 221), libwayland-client0 (>= 1.20.0), libxkbcommon0 (>= 0.5.0)
+Recommends: cutefish-compositor
+Filename: pool/stable/xdg-desktop-portal-cutefish_1.0~git20270102121922.36782f3-1+ci20270102121922_amd64.deb
+Size: 220124
+MD5sum: 51b1c9f132c17e3cef2aebabba991aae
+SHA1: 945d75b5b404da1fda2383963cf3ed46b20c6277
+SHA256: 16001921d633768a0cbe43f4b4d2e7a475694e960595c8c57ae4bf39ac339096
+SHA512: 8018ea14f489e5e03666de1f94032f99befc62fdd3d95bc7c3351e0c0e87ef2147337cdd6248ed4ec3b61b83f0f70decbc9ddd1de408cffdaf201ca08dd357ce
+Homepage: https://github.com/cutefishos/xdg-desktop-portal-cutefish
+Description: xdg-desktop-portal backend for Cutefish
+ File chooser, screenshot, screen cast and the other desktop portals of the
+ Cutefish desktop, for sandboxed and other applications.
+

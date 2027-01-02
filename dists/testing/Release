@@ -1,0 +1,20 @@
+Acquire-By-Hash: yes
+Architectures: amd64
+Codename: testing
+Components: main
+Date: Sat, 02 Jan 2027 16:59:17 +0000
+Label: KintsugiOS
+Origin: KintsugiOS
+Suite: testing
+MD5Sum:
+ 004970e4086ea29e7612ff332e6fef62            77873 main/binary-amd64/Packages
+ 335ce4547916b87bae9bbaf329421662            21454 main/binary-amd64/Packages.gz
+SHA1:
+ e5ecc176c38cd11fd1bdb952a8347a899c4f6b3c            77873 main/binary-amd64/Packages
+ b7f955ebf8ba7b9cc68e58694830ac91e6ec5226            21454 main/binary-amd64/Packages.gz
+SHA256:
+ 5dfea278217df2ee240d612175232e1880e1c5e1b9a2c2f2c9f0ec25016fff1a            77873 main/binary-amd64/Packages
+ 549c2c2bcd689facf42fc1dfa169e3cee118dda260cd442f0078b4281ab238ec            21454 main/binary-amd64/Packages.gz
+SHA512:
+ 94243cc43e5456f6b99ff6fa7182447f6ae10107564c172f95949dc4cb77a797c1ce63d458b8fbbff2fc396e5f6a9be8f7ef9a4c7c8c472d623b0aa2ac32f21a            77873 main/binary-amd64/Packages
+ 5896a7ddd61ed395e49c307726771fac894b657ba3d78f9977e54cba0ee75544e1987af7f9c889c1cc19bbace55150f28a4d891097ed569c4353cad2a9730d96            21454 main/binary-amd64/Packages.gz
