@@ -1,10 +1,15 @@
 #!/bin/bash
 # Runs inside the container of publish.sh.
-# Usage: update-repository.sh <suite> <directory with .deb files>
+# Usage: update-repository.sh testing <directory with .deb files>
+#        update-repository.sh stable <version of the release>
 set -euo pipefail
 
 SUITE=$1
-PACKAGES=$2
+case "${SUITE}" in
+  testing) PACKAGES=$2 ;;
+  stable) RELEASE=$2 ;;
+  *) echo >&2 "Unknown suite: ${SUITE}"; exit 1 ;;
+esac
 KEEP=2          # versions of each package
 KEEP_INDEXES=6  # old package lists, for clients with an older InRelease from the cache
 # Only for the ISO, never for an installed system
@@ -14,7 +19,7 @@ WITHDRAWN=(kintsugios-accounts_0.6.0 t2-dsp_0.1.0-1kintsugios4)
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q >/dev/null
-apt-get install -y -q --no-install-recommends apt-utils dpkg-dev git gnupg openssh-client ca-certificates >/dev/null
+apt-get install -y -q --no-install-recommends apt-utils dpkg-dev git gnupg openssh-client ca-certificates python3 >/dev/null
 
 umask 077
 export GNUPGHOME=/root/gnupg
@@ -32,9 +37,40 @@ git config --global user.email build@localhost
 
 update() {  # in the working tree
   local pool="pool/${SUITE}" dist="dists/${SUITE}" lists="dists/${SUITE}/main/binary-amd64"
-  local file name version old
   mkdir -p "${pool}" "${lists}/by-hash/SHA256"
+  # Called on their own, not in a condition: there bash would go on after an error
+  "fill_${SUITE}"
+  write_lists
+}
 
+fill_stable() {  # the packages of a release, as they are in testing
+  local file name version before files
+  for file in "${pool}"/kintsugios-release_*.deb; do
+    [ -e "${file}" ] || continue
+    before=$(dpkg-deb -f "${file}" Version)
+    if dpkg --compare-versions "${before}" gt "${RELEASE}"; then echo >&2 "${before} is in stable already"; exit 1; fi
+  done
+  files=$(python3 /tool/release-packages.py copy pool/testing "${RELEASE}")
+  while read -r file; do
+    name=$(dpkg-deb -f "${file}" Package)
+    version=$(dpkg-deb -f "${file}" Version)
+    [[ " ${EXCLUDE[*]} " != *" ${name} "* ]] || { echo >&2 "${name} is only for the ISO"; exit 1; }
+    if [ -e "${pool}/$(basename "${file}")" ]; then continue; fi
+    cp "${file}" "${pool}/"
+    echo "new in stable: ${name} ${version}"
+  done <<<"${files}"
+  # What the release no longer names
+  for file in "${pool}"/*.deb; do
+    name=$(dpkg-deb -f "${file}" Package)
+    grep -q "/${name}_[^/]*$" <<<"${files}" || { rm "${file}"; echo "no longer in the release: $(basename "${file}")"; }
+  done
+  take_back
+  : >/tmp/needed
+  keep_newest
+}
+
+fill_testing() {
+  local file name version
   for file in "${PACKAGES}"/*.deb; do
     name=$(dpkg-deb -f "${file}" Package)
     version=$(dpkg-deb -f "${file}" Version)
@@ -45,6 +81,14 @@ update() {  # in the working tree
     echo "new: ${name} ${version}"
   done
 
+  take_back
+  # A release may go to stable when testing has newer packages already
+  python3 /tool/release-packages.py needed "${pool}" >/tmp/needed
+  keep_newest
+}
+
+take_back() {
+  local file name
   for name in "${WITHDRAWN[@]}"; do
     for file in "${pool}/${name}"_*.deb; do
       [ -e "${file}" ] || continue
@@ -53,16 +97,22 @@ update() {  # in the working tree
       echo "withdrawn: ${name}"
     done
   done
+}
 
-  # Of each package the newest versions only
+keep_newest() {  # of each package the newest versions, and those in /tmp/needed
+  local file name old
   for name in $(for file in "${pool}"/*.deb; do dpkg-deb -f "${file}" Package; done | sort -u); do
     while read -r old; do
+      if grep -qxF "${old}" /tmp/needed; then continue; fi
       rm "${old}"
       echo "removed: $(basename "${old}")"
     done < <(for file in "${pool}/${name}"_*.deb; do echo "$(dpkg-deb -f "${file}" Version) ${file}"; done \
       | sort_versions | tail -n +$((KEEP + 1)) | cut -d' ' -f2)
   done
+}
 
+write_lists() {
+  local file
   apt-ftparchive packages "${pool}" >"${lists}/Packages"
   gzip -9nk -f "${lists}/Packages"
   # Lists under the name of their checksum: GitHub's cache may serve an old
